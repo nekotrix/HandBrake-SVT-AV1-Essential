@@ -178,7 +178,7 @@ index 288368f..b3ba372 100644
  "            \"x264Option\": \"\",\n"
  "            \"x264UseAdvancedOptions\": false\n"
  "        },\n"
- "        \"VersionMajor\": 76,\n"
+ "        \"VersionMajor\": 78,\n"
 -"        \"VersionMicro\": 0,\n"
 +"        \"VersionMicro\": 1,\n"
  "        \"VersionMinor\": 0\n"
@@ -274,7 +274,7 @@ index aeb6a10..2c6150a 100644
 +++ b/preset/preset_builtin.list
 @@ -2,7 +2,7 @@
      <section name="PresetTemplate">
-         <integer name="VersionMajor" value="76" />
+         <integer name="VersionMajor" value="78" />
          <integer name="VersionMinor" value="0" />
 -        <integer name="VersionMicro" value="0" />
 +        <integer name="VersionMicro" value="1" />
