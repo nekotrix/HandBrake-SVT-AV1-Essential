@@ -68,7 +68,7 @@ jobs:
 
     - name: Download the Source Code
       run: |
-        git clone https://github.com/HandBrake/HandBrake.git
+        ./.github/scripts/retry-github-connection.sh --cleanup-path HandBrake git clone https://github.com/HandBrake/HandBrake.git
         ./patch.sh
 
     - name: Setup Environment
@@ -92,7 +92,7 @@ jobs:
       if: steps.mac-toolchain.outputs.cache-hit != 'true'
       run: |
         pip install setuptools
-        HandBrake/scripts/mac-toolchain-build ~/mac-toolchain
+        ./.github/scripts/retry-github-connection.sh --cleanup-path "$HOME/mac-toolchain" HandBrake/scripts/mac-toolchain-build ~/mac-toolchain
 
     - name: Setup Cargo-C Toolchain
       if: steps.mac-cargo-c-toolchain.outputs.cache-hit != 'true'
@@ -103,9 +103,10 @@ jobs:
       run: |
         ccache -z
         cd HandBrake
-        ./configure --enable-libdovi
+        ../.github/scripts/retry-github-connection.sh ./configure --enable-libdovi
         cd build
-        make ub && make pkg.create
+        ../../.github/scripts/retry-github-connection.sh make ub
+        ../../.github/scripts/retry-github-connection.sh make pkg.create
 
     - name: Check Ccache Stats
       run: |

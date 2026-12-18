@@ -1,0 +1,16 @@
+diff --git a/contrib/ffmpeg/A27-avutil-guard-beta-portability-subset.patch b/contrib/ffmpeg/A27-avutil-guard-beta-portability-subset.patch
+new file mode 100644
+--- /dev/null
++++ b/contrib/ffmpeg/A27-avutil-guard-beta-portability-subset.patch
+@@ -0,0 +1,11 @@
++--- a/libavutil/hwcontext_vulkan.c
+++++ b/libavutil/hwcontext_vulkan.c
++@@ -761,6 +761,8 @@
++ static const VulkanOptExtension optional_device_exts[] = {
++     /* Misc or required by other extensions */
+++#ifdef VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME
++     { VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME,               FF_VK_EXT_PORTABILITY_SUBSET     },
+++#endif
++     { VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME,                  FF_VK_EXT_PUSH_DESCRIPTOR        },
++     { VK_EXT_PHYSICAL_DEVICE_DRM_EXTENSION_NAME,              FF_VK_EXT_DEVICE_DRM             },
++     { VK_EXT_SHADER_ATOMIC_FLOAT_EXTENSION_NAME,              FF_VK_EXT_ATOMIC_FLOAT           },

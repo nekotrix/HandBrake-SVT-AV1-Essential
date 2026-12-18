@@ -83,7 +83,7 @@ jobs:
     - name: Setup Toolchain
       if: steps.toolchain-cache.outputs.cache-hit != 'true'
       run: |
-        wget https://github.com/mstorsjo/llvm-mingw/releases/download/${{ env.TOOLCHAIN_VERSION }}/${{ env.TOOLCHAIN_FILE }}
+        ./.github/scripts/retry-github-connection.sh --cleanup-path "${{ env.TOOLCHAIN_FILE }}" wget https://github.com/mstorsjo/llvm-mingw/releases/download/${{ env.TOOLCHAIN_VERSION }}/${{ env.TOOLCHAIN_FILE }}
         SHA=$(sha256sum ${{ env.TOOLCHAIN_FILE }})
         EXPECTED="${{ env.TOOLCHAIN_SHA }}  ${{ env.TOOLCHAIN_FILE }}"
         echo "Calculated SHA: $SHA"
@@ -119,12 +119,12 @@ jobs:
         export CC="clang"
         export CXX="clang++"
 
-        git clone https://github.com/HandBrake/HandBrake.git
+        ./.github/scripts/retry-github-connection.sh --cleanup-path HandBrake git clone https://github.com/HandBrake/HandBrake.git
         ./patch.sh
         cd HandBrake
-        ./configure --cross=aarch64-w64-mingw32 --enable-mf --launch-jobs=0 --launch
+        ../.github/scripts/retry-github-connection.sh ./configure --cross=aarch64-w64-mingw32 --enable-mf --launch-jobs=0 --launch
         cd build
-        make pkg.create.zip
+        ../../.github/scripts/retry-github-connection.sh make pkg.create.zip
 
     - name: Check Ccache Stats
       run: |
@@ -153,8 +153,9 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Clone and Setup
+      shell: bash
       run: |
-        git clone https://github.com/HandBrake/HandBrake.git
+        ./.github/scripts/retry-github-connection.sh --cleanup-path HandBrake git clone https://github.com/HandBrake/HandBrake.git
         ./patch.sh
         cd HandBrake
         git rev-parse --short HEAD > gitHash.txt
@@ -275,7 +276,7 @@ jobs:
     - name: Setup Toolchain
       if: steps.toolchain-cache.outputs.cache-hit != 'true'
       run: |
-        wget https://github.com/mstorsjo/llvm-mingw/releases/download/${{ env.TOOLCHAIN_VERSION }}/${{ env.TOOLCHAIN_FILE }}
+        ./.github/scripts/retry-github-connection.sh --cleanup-path "${{ env.TOOLCHAIN_FILE }}" wget https://github.com/mstorsjo/llvm-mingw/releases/download/${{ env.TOOLCHAIN_VERSION }}/${{ env.TOOLCHAIN_FILE }}
         SHA=$(sha256sum ${{ env.TOOLCHAIN_FILE }})
         EXPECTED="${{ env.TOOLCHAIN_SHA }}  ${{ env.TOOLCHAIN_FILE }}"
         echo "Calculated SHA: $SHA"
@@ -311,12 +312,12 @@ jobs:
         export CC="clang"
         export CXX="clang++"
 
-        git clone https://github.com/HandBrake/HandBrake.git
+        ./.github/scripts/retry-github-connection.sh --cleanup-path HandBrake git clone https://github.com/HandBrake/HandBrake.git
         ./patch.sh
         cd HandBrake
-        ./configure --cross=x86_64-w64-mingw32 --enable-qsv --enable-vce --enable-nvenc --enable-nvdec --enable-libdovi --launch-jobs=0 --launch
+        ../.github/scripts/retry-github-connection.sh ./configure --cross=x86_64-w64-mingw32 --enable-qsv --enable-vce --enable-nvenc --enable-nvdec --enable-libdovi --launch-jobs=0 --launch
         cd build
-        make pkg.create.zip
+        ../../.github/scripts/retry-github-connection.sh make pkg.create.zip
 
     - name: Check Ccache Stats
       run: |
@@ -345,8 +346,9 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Clone and Setup
+      shell: bash
       run: |
-        git clone https://github.com/HandBrake/HandBrake.git
+        ./.github/scripts/retry-github-connection.sh --cleanup-path HandBrake git clone https://github.com/HandBrake/HandBrake.git
         ./patch.sh
         cd HandBrake
         git rev-parse --short HEAD > gitHash.txt

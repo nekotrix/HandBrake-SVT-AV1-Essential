@@ -112,14 +112,14 @@ jobs:
 
     - name: Download the Source Code
       run: |
-        git clone https://github.com/HandBrake/HandBrake.git
+        ./.github/scripts/retry-github-connection.sh --cleanup-path HandBrake git clone https://github.com/HandBrake/HandBrake.git
         ./patch.sh
 
     - name: Build HandBrake Linux
       run: |
         ccache -z
         cd HandBrake
-        ./configure --lto=on --enable-qsv --enable-vce --enable-nvenc --enable-nvdec --enable-libdovi --launch-jobs=0 --launch
+        ../.github/scripts/retry-github-connection.sh ./configure --lto=on --enable-qsv --enable-vce --enable-nvenc --enable-nvdec --enable-libdovi --launch-jobs=0 --launch
         mv build/HandBrakeCLI ../HandBrakeCLI-$(date +'%Y%m%d')-master-x86_64
         mv build/gtk/src/ghb ../ghb-$(date +'%Y%m%d')-master-x86_64
 

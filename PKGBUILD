@@ -130,8 +130,10 @@ build() {
   )
 
   cd "${srcdir}/HandBrake" || return 1
-  ./configure "${CONFIGURE_OPTIONS[@]}"
-  make -C build
+  "${srcdir}/HandBrake-SVT-AV1-Essential/.github/scripts/retry-github-connection.sh" \
+    ./configure "${CONFIGURE_OPTIONS[@]}"
+  "${srcdir}/HandBrake-SVT-AV1-Essential/.github/scripts/retry-github-connection.sh" \
+    make -C build
 }
 
 package_handbrake-svt-av1-essential-llvm-optimized() {

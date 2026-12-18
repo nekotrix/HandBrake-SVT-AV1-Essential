@@ -92,14 +92,14 @@ jobs:
 
     - name: Download the Source Code
       run: |
-        git clone https://github.com/HandBrake/HandBrake.git
+        ./.github/scripts/retry-github-connection.sh --cleanup-path HandBrake git clone https://github.com/HandBrake/HandBrake.git
         ./patch.sh
 
     - name: Configure HandBrake
       run: |
         cd HandBrake
         sed -i 's/flatpak-builder/flatpak-builder --ccache/g; s/--disable-cache//g' pkg/linux/module.rules
-        ./configure --launch-jobs=0 --flatpak --enable-qsv --enable-vce --enable-nvenc --enable-nvdec --enable-libdovi
+        ../.github/scripts/retry-github-connection.sh ./configure --launch-jobs=0 --flatpak --enable-qsv --enable-vce --enable-nvenc --enable-nvdec --enable-libdovi
 
     - name: Flatpak Ccache
       uses: actions/cache@v6
@@ -119,7 +119,7 @@ jobs:
     - name: Build HandBrake
       run: |
         cd HandBrake/build
-        make pkg.create.flatpak --jobs=$(nproc)
+        ../../.github/scripts/retry-github-connection.sh make pkg.create.flatpak --jobs=$(nproc)
 
     - name: Check Ccache Stats
       run: |
